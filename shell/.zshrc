@@ -61,3 +61,5 @@ source /usr/share/fzf/completion.zsh
 fastfetch
 
 eval "$(starship init zsh)"
+alias hoton="nmcli connection up Hotspot"
+alias hotoff="nmcli connection down Hotspot"
