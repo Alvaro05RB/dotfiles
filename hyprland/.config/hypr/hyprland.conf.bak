@@ -81,7 +81,8 @@ env = QT_QPA_PLATFORMTHEME,kvantum
 env = QT_COLOR_SCHEME,2
 # Fuerza un tema oscuro para las aplicaciones Qt (si usas Kvantum, debe ser 'kvantum')
 env = QT_STYLE_OVERRIDE,kvantum
-
+# Hace que la UI de hyprland use la tarjeta integrada en vez de la nvda
+env = AQ_DRM_DEVICES,/dev/dri/card1:/dev/dri/card2
 ###################
 ### PERMISSIONS ###
 ###################

@@ -91,7 +91,7 @@
   },
 
   "network#wifi": {
-    "interface": "wlp63s0",
+    "interface": "wlan0",
     "format-icons": {
       "wifi": ""
     },

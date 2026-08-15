@@ -4,7 +4,7 @@
 OPTIONS="lock\nsuspend\nreboot\nshutdown\nlogout"
 
 # Lanzar Wofi para elegir la acción
-ACTION=$(echo -e "$OPTIONS" | wofi --dmenu --prompt="Sesión:")
+ACTION=$(echo -e "$OPTIONS" | wofi --dmenu --prompt="Session:")
 
 # Borrar el historial de portapapeles antes de cualquier acción de salida
 /usr/bin/cliphist wipe
