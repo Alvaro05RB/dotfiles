@@ -7,6 +7,13 @@
 ----------------
 --- MONITORS ---
 ----------------
+-- AOC C27G4Z (DP-1) set to 280 Hz
+hl.monitor({ output = "DP-1", mode = "1920x1080@280", position = "auto", scale = "1" })
+
+-- XGM27PRO+ (DP-2) set to 240 Hz
+hl.monitor({ output = "DP-2", mode = "1920x1080@240", position = "auto", scale = "1" })
+
+-- Ensure the catch-all is either removed or placed LAST so it doesn't override the rules above
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
 -------------------
@@ -101,6 +108,9 @@ hl.config({
 	misc = {
 		force_default_wallpaper = -1,
 		disable_hyprland_logo = false,
+		-- If a window is fullscreen/maximized when a new one opens, drop that state so the
+		-- new window tiles normally (2) instead of taking over the fullscreen slot (1).
+		on_focus_under_fullscreen = 2,
 	},
 	xwayland = {
 		force_zero_scaling = true,
@@ -136,6 +146,23 @@ hl.animation({ leaf = "workspaces", enabled = true, speed = 1.94, bezier = "almo
 hl.animation({ leaf = "workspacesIn", enabled = true, speed = 1.21, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "zoomFactor", enabled = true, speed = 7, bezier = "quick" })
+
+--------------------
+--- WINDOW RULES ---
+--------------------
+-- Ignore maximize requests from all apps (stock rule from the default hyprland.lua).
+hl.window_rule({
+	name = "suppress-maximize-events",
+	match = { class = ".*" },
+	suppress_event = "maximize",
+})
+
+-- Never let new terminal windows open fullscreen/maximized on their own.
+hl.window_rule({
+	name = "terminal-no-auto-fullscreen",
+	match = { class = "^(kitty)$" },
+	suppress_event = "fullscreen maximize",
+})
 
 -------------
 --- INPUT ---
